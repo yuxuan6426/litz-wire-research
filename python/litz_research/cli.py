@@ -116,6 +116,10 @@ def parser():
     p.add_argument("--version",action="version",version=__version__)
     p.add_argument("--project",help="Research checkout directory (or LITZ_PROJECT)")
     sub=p.add_subparsers(dest="command",required=True)
+    audit=sub.add_parser("currents",help="Check the RMS phasor sum in the archived 640-strand case or a custom CSV")
+    audit.add_argument("--csv",type=Path,help="Custom UTF-8 table with strand_id, Re_I_RMS_A and Im_I_RMS_A")
+    audit.add_argument("--target-a",type=float,help="Required with --csv. Positive real port current, A RMS")
+    audit.add_argument("--strand",type=int,help="Include one physical strand by ID")
     d=sub.add_parser("doctor",help="Probe executable versions, Python imports, GPU driver, fonts, and resources")
     d.add_argument("--kernel",action="store_true",help="Also start the local Wolfram kernel for a bounded arithmetic/version probe")
     m=sub.add_parser("models",help="List model entry points, workloads, datasets, and support scope")
@@ -238,6 +242,15 @@ def doctor(root, kernel=False):
             report["actual_resources"]={"logical_processors":os.cpu_count(),"total_RAM_bytes":memory.total,"free_RAM_bytes":memory.available,"system_reserve_satisfied":memory.available>=8*2**30}
     return report
 
+def _load_parameters(path):
+    if path is None:
+        return None
+    value = read(path)
+    if not isinstance(value, dict):
+        raise ValueError("Parameter file must contain a JSON object.")
+    return value
+
+
 def main(argv=None):
     for stream in (sys.stdout,sys.stderr):
         if hasattr(stream,"reconfigure"):
@@ -246,6 +259,11 @@ def main(argv=None):
     try:
         root=project(a.project);constrain()
         from . import data
+        if a.command == "currents":
+            from .current_audit import audit
+            result = audit(root, a.csv, a.target_a, a.strand)
+            print(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2))
+            return 0 if result["current_balance_passed"] else 1
         if a.command=='references':
             from .references import build,verify
             result=build(root) if a.action=='build' else verify(root)
@@ -256,7 +274,7 @@ def main(argv=None):
             print(json.dumps(result,ensure_ascii=False,indent=2));return int(result.get('execution_status') in {'failed','blocked'})
         if a.command=='jobs':
             from . import tasks
-            if a.action=='submit':result=tasks.submit(root,a.model,a.run_id,a.case,read(a.parameters) if a.parameters else None)
+            if a.action=='submit':result=tasks.submit(root,a.model,a.run_id,a.case,_load_parameters(a.parameters))
             elif a.action=='status':result=tasks.status(root,a.run_id)
             elif a.action=='cancel':
                 tasks.status(root,a.run_id)
@@ -271,7 +289,7 @@ def main(argv=None):
         if a.command=='run' and (a.case or a.parameters or a.model not in RUN_MODELS or a.model=='analytic'):
             from . import tasks
             run_id=a.run_id or datetime.now(timezone.utc).strftime(a.model.replace('-','_')+'_%Y%m%dT%H%M%SZ')
-            supplied=read(a.parameters) if a.parameters else None
+            supplied=_load_parameters(a.parameters)
             result=tasks.plan(root,a.model,run_id,a.case or 'tutorial',supplied) if a.dry_run else tasks.execute(root,a.model,run_id,a.case or 'tutorial',supplied)
             print(json.dumps(result,ensure_ascii=False,indent=2));return int(result.get('dispatch_status')=='blocked' or result.get('execution_status') in {'failed','blocked'} or result.get('actual_exit_code',0) not in (0,None))
         if a.command=="doctor":result=doctor(root,a.kernel)

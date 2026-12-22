@@ -1,0 +1,19 @@
+{
+  "repository": "yuxuan6426/litz-wire-research",
+  "homepage": "https://yuxuan6426.github.io/litz-wire-research/",
+  "description": "Auditable agent-driven scientific workflows with Litz wire calibration and diagnostic evidence",
+  "topics": [
+    "electromagnetic-simulation",
+    "electromagnetics",
+    "litz-wire",
+    "reproducible-research",
+    "scientific-computing",
+    "scientific-workflows",
+    "power-electronics",
+    "finite-element-method",
+    "ac-resistance",
+    "python",
+    "research-data",
+    "github-pages"
+  ]
+}

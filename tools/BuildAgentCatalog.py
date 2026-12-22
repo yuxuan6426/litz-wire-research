@@ -189,6 +189,10 @@ def outputs(catalog):
              "- [Complete publications](publications/ONLINE.md)", "- [完整稿件](publications/ONLINE.zh-CN.md)",
              "- [Catalog interface](docs/agent-catalog.md)", "- [目录接口](docs/agent-catalog.zh-CN.md)",
              "- [Machine catalog](docs/agent-catalog.json)",
+             "- [Interactive current audit / 640 股电流复核](https://yuxuan6426.github.io/litz-wire-research/)",
+             "- [Task lookup / 按任务查找](agent.json) · [English](docs/agent.en.md) · [中文](docs/agent.md)",
+             "- Read a task offline with `python tools/reuse.py show currents`.",
+             "- 在仓库根目录运行 `python tools/reuse.py show currents`，按需读取复电流原表和校验命令。",
              "- [MCP and workflows](automation/README.md)", "- [MCP 与工作流](automation/README.zh-CN.md)",
              "- [Bibliography](references/library.bib)", "- [Citation guide](docs/citation-guide.md)", "",
              "Search: `python tools/BuildAgentCatalog.py --search common_terminal`.",
@@ -210,8 +214,18 @@ def outputs(catalog):
                 expanded += ["- `" + run["run_id"] + "`: `" + run["execution_status"]
                              + "` / `" + run["physical_acceptance_status"] + "`"]
         expanded += [""]
-    return {CATALOG: encoded(catalog), "llms.txt": "\n".join(short).encode("utf-8"),
-            "llms-full.txt": "\n".join(expanded).encode("utf-8")}
+    def portable(lines):
+        # These files also live in gh-pages without the repository source tree.
+        def absolute(match):
+            target = match.group(1)
+            if target.startswith(("https://", "#")):
+                return match.group(0)
+            return "](" + REPOSITORY + "/blob/main/" + quote(target, safe="/-_.") + ")"
+        body = re.sub(r"\]\(([^)]+)\)", absolute, chr(10).join(lines))
+        return body.encode("utf-8")
+
+    return {CATALOG: encoded(catalog), "llms.txt": portable(short),
+            "llms-full.txt": portable(expanded)}
 
 
 def main(argv=None):

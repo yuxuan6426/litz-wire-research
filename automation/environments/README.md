@@ -1,5 +1,11 @@
 # Conda runtimes
 
+For a new source checkout, use the project constraints below. The lightweight current audit only needs Python 3.11+ and the source package. With a separate environment active, run `python -m pip install -e .` and `python -m litz_research.cli currents --strand 635`.
+
+The inventories in `locks/` record the earlier accepted Windows environments. The `rebuild` command restores those historical versions, including older PDF, image and MCP libraries. Use an isolated prefix and trusted artifacts for historical reproduction. Current source checks use the updated dependency pins in `pyproject.toml`. Revalidate a fresh desktop or MCP installation independently before switching a client. No new desktop acceptance is implied.
+
+新环境使用下方的当前约束。`locks/` 是原验收环境的历史清单，`rebuild` 会恢复当时的版本。复核历史数据时使用隔离环境及可信输入。切换桌面求解器或 MCP 客户端前需单独验证。
+
 Create separate prefixes under the ignored `.conda/` directory using Miniconda and conda-forge. Run MCP with the environment's absolute Python path. Wolfram, AEDT, Git Bash and MiKTeX remain external installations.
 
 ```bash

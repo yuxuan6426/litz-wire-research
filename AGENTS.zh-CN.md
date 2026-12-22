@@ -15,3 +15,13 @@ Wolfram 和 PyAEDT MCP 使用 `automation/mcp/upstreams.lock.json` 中的固定�
 文献 key 来自 `references/library.bib`，实际用途和许可记录于 `references/sources.json`。保留第三方版权，公开示例采用可迁移路径和脱敏工具记录。
 
 [English](AGENTS.md)
+
+## 从电流表开始
+
+[逐股查看](https://yuxuan6426.github.io/litz-wire-research/) · [任务指南](docs/agent.md) · [机器可读入口](agent.json)
+
+在根目录运行 `python tools/reuse.py show currents` 查来源。原生科研目录使用 `python tools/BuildAgentCatalog.py --show route/common_terminal`。如需更新入口，运行 `python tools/BuildAgentCatalog.py` 生成目录和两份 llms 文件，再用 `--check` 校验。
+
+`python -m litz_research.cli currents --strand 635` 只核对归档复电流。保留运行号、原始表与稿件哈希。自有表使用 `--csv` 和 `--target-a`，区分电流守恒、功率平衡和模型验收。
+
+网站在独立 `gh-pages` 分支维护。更新页面数据时核对原 CSV 的字节和授权，复查 640 个点、功率、名义与实际截面积，并用手机和桌面浏览器检查两个语言版本。

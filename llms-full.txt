@@ -3,19 +3,23 @@
 > Agent-driven reviewable modeling and simulation, with bilingual research manuscripts and seven physical routes.
 > 智能体驱动的可复核建模与仿真，包含双语研究稿件与七条物理路线。
 
-- [English overview](README.md)
-- [中文首页](README.zh-CN.md)
-- [Research conventions](AGENTS.md)
-- [研究约定](AGENTS.zh-CN.md)
-- [Complete publications](publications/ONLINE.md)
-- [完整稿件](publications/ONLINE.zh-CN.md)
-- [Catalog interface](docs/agent-catalog.md)
-- [目录接口](docs/agent-catalog.zh-CN.md)
-- [Machine catalog](docs/agent-catalog.json)
-- [MCP and workflows](automation/README.md)
-- [MCP 与工作流](automation/README.zh-CN.md)
-- [Bibliography](references/library.bib)
-- [Citation guide](docs/citation-guide.md)
+- [English overview](https://github.com/yuxuan6426/litz-wire-research/blob/main/README.md)
+- [中文首页](https://github.com/yuxuan6426/litz-wire-research/blob/main/README.zh-CN.md)
+- [Research conventions](https://github.com/yuxuan6426/litz-wire-research/blob/main/AGENTS.md)
+- [研究约定](https://github.com/yuxuan6426/litz-wire-research/blob/main/AGENTS.zh-CN.md)
+- [Complete publications](https://github.com/yuxuan6426/litz-wire-research/blob/main/publications/ONLINE.md)
+- [完整稿件](https://github.com/yuxuan6426/litz-wire-research/blob/main/publications/ONLINE.zh-CN.md)
+- [Catalog interface](https://github.com/yuxuan6426/litz-wire-research/blob/main/docs/agent-catalog.md)
+- [目录接口](https://github.com/yuxuan6426/litz-wire-research/blob/main/docs/agent-catalog.zh-CN.md)
+- [Machine catalog](https://github.com/yuxuan6426/litz-wire-research/blob/main/docs/agent-catalog.json)
+- [Interactive current audit / 640 股电流复核](https://yuxuan6426.github.io/litz-wire-research/)
+- [Task lookup / 按任务查找](https://github.com/yuxuan6426/litz-wire-research/blob/main/agent.json) · [English](https://github.com/yuxuan6426/litz-wire-research/blob/main/docs/agent.en.md) · [中文](https://github.com/yuxuan6426/litz-wire-research/blob/main/docs/agent.md)
+- Read a task offline with `python tools/reuse.py show currents`.
+- 在仓库根目录运行 `python tools/reuse.py show currents`，按需读取复电流原表和校验命令。
+- [MCP and workflows](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/README.md)
+- [MCP 与工作流](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/README.zh-CN.md)
+- [Bibliography](https://github.com/yuxuan6426/litz-wire-research/blob/main/references/library.bib)
+- [Citation guide](https://github.com/yuxuan6426/litz-wire-research/blob/main/docs/citation-guide.md)
 
 Search: `python tools/BuildAgentCatalog.py --search common_terminal`.
 查询：`python tools/BuildAgentCatalog.py --search 解析`。
@@ -31,8 +35,8 @@ en: Run resource preflight; execute the native seven-strand MCP example when Max
 
 zh-CN: 执行资源预检；Maxwell 可用时运行原生七股 MCP 案例。
 
-- [adapters/ansys/README.md](adapters/ansys/README.md)
-- [adapters/ansys/README.zh-CN.md](adapters/ansys/README.zh-CN.md)
+- [adapters/ansys/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/adapters/ansys/README.md)
+- [adapters/ansys/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/adapters/ansys/README.zh-CN.md)
 
 ### adapter/gpu — GPU execution and CPU comparison / GPU 执行与 CPU 对照
 
@@ -40,8 +44,8 @@ en: Run a small GPU/CPU comparison; retain toolchain and numerical error.
 
 zh-CN: 运行小型 GPU/CPU 对照，保存工具链和数值误差。
 
-- [adapters/gpu/README.md](adapters/gpu/README.md)
-- [adapters/gpu/README.zh-CN.md](adapters/gpu/README.zh-CN.md)
+- [adapters/gpu/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/adapters/gpu/README.md)
+- [adapters/gpu/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/adapters/gpu/README.zh-CN.md)
 
 ### adapter/wolfram — Wolfram environment and execution / Wolfram 环境与执行
 
@@ -49,15 +53,15 @@ en: Probe the local kernel, then follow the MCP workflow for actual tool and Not
 
 zh-CN: 检查本机内核，再按 MCP 工作流验收真实工具调用和 Notebook 操作。
 
-- [adapters/wolfram/README.md](adapters/wolfram/README.md)
-- [adapters/wolfram/README.zh-CN.md](adapters/wolfram/README.zh-CN.md)
+- [adapters/wolfram/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/adapters/wolfram/README.md)
+- [adapters/wolfram/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/adapters/wolfram/README.zh-CN.md)
 
 ### case/ansys-native — Build and solve seven common-terminal strands through Ansys MCP
 
 en: completed / passed_port_and_power_scope_only
 
-- [automation/examples/ansys-native/execution.json](automation/examples/ansys-native/execution.json)
-- [automation/examples/ansys-native/task.json](automation/examples/ansys-native/task.json)
+- [automation/examples/ansys-native/execution.json](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/examples/ansys-native/execution.json)
+- [automation/examples/ansys-native/task.json](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/examples/ansys-native/task.json)
 - `rc2_ansys_mcp_verified_01`: `completed` / `not_evaluated_by_protocol_probe`
 - `rc2_maxwell_mcp_verified_01`: `completed` / `passed_port_and_power_scope_only`
 - `native_cancel_20261014_074719`: `cancelled` / `not_verified`
@@ -69,16 +73,16 @@ en: completed / passed_port_and_power_scope_only
 
 en: completed / failed_retained_phi_gauge
 
-- [automation/examples/aphi-diagnostics/execution.json](automation/examples/aphi-diagnostics/execution.json)
-- [automation/examples/aphi-diagnostics/task.json](automation/examples/aphi-diagnostics/task.json)
+- [automation/examples/aphi-diagnostics/execution.json](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/examples/aphi-diagnostics/execution.json)
+- [automation/examples/aphi-diagnostics/task.json](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/examples/aphi-diagnostics/task.json)
 - `rc2_aphi_bound_fields_01`: `completed` / `failed_retained_phi_gauge`
 
 ### case/cross-solver — Compare matching Wolfram and Maxwell seven-strand cases
 
 en: comparison_observed_convergence_not_run
 
-- [automation/examples/cross-solver/execution.json](automation/examples/cross-solver/execution.json)
-- [automation/examples/cross-solver/task.json](automation/examples/cross-solver/task.json)
+- [automation/examples/cross-solver/execution.json](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/examples/cross-solver/execution.json)
+- [automation/examples/cross-solver/task.json](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/examples/cross-solver/task.json)
 - `rc2_coax42_compare_01`: `completed` / `passed_test_scope_only`
 - `rc2_seven_comparison_verified_01`: `completed` / `comparison_observed_convergence_not_run`
 - `rc2_final_seven_comparison_01`: `completed` / `comparison_observed_convergence_not_run`
@@ -87,8 +91,8 @@ en: comparison_observed_convergence_not_run
 
 en: actual unit conversion API failure repaired; unchanged physical constraints
 
-- [automation/examples/diagnosis/execution.json](automation/examples/diagnosis/execution.json)
-- [automation/examples/diagnosis/task.json](automation/examples/diagnosis/task.json)
+- [automation/examples/diagnosis/execution.json](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/examples/diagnosis/execution.json)
+- [automation/examples/diagnosis/task.json](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/examples/diagnosis/task.json)
 - `rc2_ansys_mcp_maxwell_final_01`: `failed` / `not_verified`
 - `rc2_ansys_mcp_maxwell_final_02`: `completed` / `not_evaluated_by_protocol_probe`
 
@@ -96,8 +100,8 @@ en: actual unit conversion API failure repaired; unchanged physical constraints
 
 en: completed / passed
 
-- [automation/examples/frequency-extension/execution.json](automation/examples/frequency-extension/execution.json)
-- [automation/examples/frequency-extension/task.json](automation/examples/frequency-extension/task.json)
+- [automation/examples/frequency-extension/execution.json](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/examples/frequency-extension/execution.json)
+- [automation/examples/frequency-extension/task.json](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/examples/frequency-extension/task.json)
 - `rc2_frequency_extension_01`: `completed` / `passed`
 - `rc2_analytic_01`: `completed` / `passed`
 
@@ -105,40 +109,40 @@ en: completed / passed
 
 en: completed / passed_test_scope_only
 
-- [automation/examples/wolfram-calibration/execution.json](automation/examples/wolfram-calibration/execution.json)
-- [automation/examples/wolfram-calibration/task.json](automation/examples/wolfram-calibration/task.json)
+- [automation/examples/wolfram-calibration/execution.json](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/examples/wolfram-calibration/execution.json)
+- [automation/examples/wolfram-calibration/task.json](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/examples/wolfram-calibration/task.json)
 - `rc2_wolfram_final_mcp_01`: `completed` / `not_evaluated_by_protocol_probe`
 - `rc2_wolfram_final_study_01`: `completed` / `passed_test_scope_only`
 
 ### manuscript/automation/en — Agent-Driven Reviewable Modeling and Simulation: A Wolfram--Ansys MCP Workflow with Litz-Wire Cases
 
-- [manuscript/automation/en/main.tex](manuscript/automation/en/main.tex)
-- [publications/reading/automation_en.md](publications/reading/automation_en.md)
+- [manuscript/automation/en/main.tex](https://github.com/yuxuan6426/litz-wire-research/blob/main/manuscript/automation/en/main.tex)
+- [publications/reading/automation_en.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/publications/reading/automation_en.md)
 
 ### manuscript/automation/zh-CN — 智能体驱动的可复核建模与仿真：Wolfram--Ansys MCP 工作流及 Litz 案例
 
-- [manuscript/automation/zh-CN/main.tex](manuscript/automation/zh-CN/main.tex)
-- [publications/reading/automation_zh-CN.md](publications/reading/automation_zh-CN.md)
+- [manuscript/automation/zh-CN/main.tex](https://github.com/yuxuan6426/litz-wire-research/blob/main/manuscript/automation/zh-CN/main.tex)
+- [publications/reading/automation_zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/publications/reading/automation_zh-CN.md)
 
 ### manuscript/paper/en — Hierarchical Verification, Common-Terminal Current Sharing, and Finite-Length Longitudinal PEEC for Litz-Wire Modeling
 
-- [manuscript/paper/en/main.tex](manuscript/paper/en/main.tex)
-- [publications/reading/paper_en.md](publications/reading/paper_en.md)
+- [manuscript/paper/en/main.tex](https://github.com/yuxuan6426/litz-wire-research/blob/main/manuscript/paper/en/main.tex)
+- [publications/reading/paper_en.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/publications/reading/paper_en.md)
 
 ### manuscript/paper/zh-CN — Litz 线的分层验证、共端复电流分配与有限长度纵向 PEEC
 
-- [manuscript/paper/zh-CN/main.tex](manuscript/paper/zh-CN/main.tex)
-- [publications/reading/paper_zh-CN.md](publications/reading/paper_zh-CN.md)
+- [manuscript/paper/zh-CN/main.tex](https://github.com/yuxuan6426/litz-wire-research/blob/main/manuscript/paper/zh-CN/main.tex)
+- [publications/reading/paper_zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/publications/reading/paper_zh-CN.md)
 
 ### manuscript/report/en — Litz-Wire Modeling and Numerical Verification: Comprehensive Research Report
 
-- [manuscript/report/en/main.tex](manuscript/report/en/main.tex)
-- [publications/reading/report_en.md](publications/reading/report_en.md)
+- [manuscript/report/en/main.tex](https://github.com/yuxuan6426/litz-wire-research/blob/main/manuscript/report/en/main.tex)
+- [publications/reading/report_en.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/publications/reading/report_en.md)
 
 ### manuscript/report/zh-CN — Litz 线分层建模与数值验证：完整研究报告
 
-- [manuscript/report/zh-CN/main.tex](manuscript/report/zh-CN/main.tex)
-- [publications/reading/report_zh-CN.md](publications/reading/report_zh-CN.md)
+- [manuscript/report/zh-CN/main.tex](https://github.com/yuxuan6426/litz-wire-research/blob/main/manuscript/report/zh-CN/main.tex)
+- [publications/reading/report_zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/publications/reading/report_zh-CN.md)
 
 ### route/analytic — Round-wire analytical calibration / 单圆线解析校准
 
@@ -146,8 +150,8 @@ en: Change frequency/current; compare independent current and Joule integrals.
 
 zh-CN: 修改频率与总电流，核对独立电流积分与焦耳积分。
 
-- [models/analytic/README.md](models/analytic/README.md)
-- [models/analytic/README.zh-CN.md](models/analytic/README.zh-CN.md)
+- [models/analytic/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/models/analytic/README.md)
+- [models/analytic/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/models/analytic/README.zh-CN.md)
 
 ### route/aphi — Preserved A–φ field diagnostics / 保存 A–φ 场诊断
 
@@ -155,8 +159,8 @@ en: Read actual saved fields and reproduce J, phi and gauge residuals. Original 
 
 zh-CN: 读取实际保存场，复算 J、电势与规范残差，保留原场参数。
 
-- [models/aphi/README.md](models/aphi/README.md)
-- [models/aphi/README.zh-CN.md](models/aphi/README.zh-CN.md)
+- [models/aphi/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/models/aphi/README.md)
+- [models/aphi/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/models/aphi/README.zh-CN.md)
 
 ### route/common_terminal — Common-terminal current sharing / 共端复电流分配
 
@@ -164,8 +168,8 @@ en: Change strand count or return geometry; inspect complex strand currents and 
 
 zh-CN: 修改股数或回流几何；检查复电流及输入功率与损耗。
 
-- [models/common_terminal/README.md](models/common_terminal/README.md)
-- [models/common_terminal/README.zh-CN.md](models/common_terminal/README.zh-CN.md)
+- [models/common_terminal/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/models/common_terminal/README.md)
+- [models/common_terminal/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/models/common_terminal/README.zh-CN.md)
 
 ### route/fem2 — Two-dimensional diffusion FEM / 二维扩散有限元
 
@@ -173,8 +177,8 @@ en: Change mesh_h; run at least three meshes before making a convergence claim.
 
 zh-CN: 修改 mesh_h；收敛判断至少运行三档网格。
 
-- [models/fem2/README.md](models/fem2/README.md)
-- [models/fem2/README.zh-CN.md](models/fem2/README.zh-CN.md)
+- [models/fem2/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/models/fem2/README.md)
+- [models/fem2/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/models/fem2/README.zh-CN.md)
 
 ### route/geometry — Geometry and transposition / 几何与换位
 
@@ -182,8 +186,8 @@ en: Change topology, pitch or length; inspect gaps, arc lengths and copper volum
 
 zh-CN: 修改结构、节距或长度；检查间隙、弧长与铜体积。几何是场模型的输入。
 
-- [models/geometry/README.md](models/geometry/README.md)
-- [models/geometry/README.zh-CN.md](models/geometry/README.zh-CN.md)
+- [models/geometry/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/models/geometry/README.md)
+- [models/geometry/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/models/geometry/README.zh-CN.md)
 
 ### route/peec — Finite-length longitudinal PEEC / 有限长度纵向 PEEC
 
@@ -191,8 +195,8 @@ en: Change length or cross divisions; compare complex port constraints and power
 
 zh-CN: 修改长度或横向离散，核对复端口约束与功率。基函数沿纵向。
 
-- [models/peec/README.md](models/peec/README.md)
-- [models/peec/README.zh-CN.md](models/peec/README.zh-CN.md)
+- [models/peec/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/models/peec/README.md)
+- [models/peec/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/models/peec/README.zh-CN.md)
 
 ### route/rt0 — Vector RT0 volume PEEC / 向量 RT0 体积 PEEC
 
@@ -200,71 +204,71 @@ en: Choose field or transport excitation. The field case has 1 mT RMS imposed Bz
 
 zh-CN: 选择外场或输运激励。外场算例为 1 mT RMS Bz、零净输运。
 
-- [models/rt0/README.md](models/rt0/README.md)
-- [models/rt0/README.zh-CN.md](models/rt0/README.zh-CN.md)
+- [models/rt0/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/models/rt0/README.md)
+- [models/rt0/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/models/rt0/README.zh-CN.md)
 
 ### skill/litz-compare-solvers — litz-compare-solvers
 
 en: Compare matching field models in the Litz research checkout using its scientific conventions, shared run interface and traceable evidence.
 
-- [automation/skills/litz-compare-solvers/SKILL.md](automation/skills/litz-compare-solvers/SKILL.md)
-- [automation/skills/litz-compare-solvers/SKILL.zh-CN.md](automation/skills/litz-compare-solvers/SKILL.zh-CN.md)
+- [automation/skills/litz-compare-solvers/SKILL.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/litz-compare-solvers/SKILL.md)
+- [automation/skills/litz-compare-solvers/SKILL.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/litz-compare-solvers/SKILL.zh-CN.md)
 
 ### skill/litz-diagnose — litz-diagnose
 
 en: Diagnose and recover a failed run in the Litz research checkout using its scientific conventions, shared run interface and traceable evidence.
 
-- [automation/skills/litz-diagnose/SKILL.md](automation/skills/litz-diagnose/SKILL.md)
-- [automation/skills/litz-diagnose/SKILL.zh-CN.md](automation/skills/litz-diagnose/SKILL.zh-CN.md)
+- [automation/skills/litz-diagnose/SKILL.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/litz-diagnose/SKILL.md)
+- [automation/skills/litz-diagnose/SKILL.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/litz-diagnose/SKILL.zh-CN.md)
 
 ### skill/litz-extend-model — litz-extend-model
 
 en: Extend a model with verification in the Litz research checkout using its scientific conventions, shared run interface and traceable evidence.
 
-- [automation/skills/litz-extend-model/SKILL.md](automation/skills/litz-extend-model/SKILL.md)
-- [automation/skills/litz-extend-model/SKILL.zh-CN.md](automation/skills/litz-extend-model/SKILL.zh-CN.md)
+- [automation/skills/litz-extend-model/SKILL.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/litz-extend-model/SKILL.md)
+- [automation/skills/litz-extend-model/SKILL.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/litz-extend-model/SKILL.zh-CN.md)
 
 ### skill/litz-report — litz-report
 
 en: Build evidence-backed research output in the Litz research checkout using its scientific conventions, shared run interface and traceable evidence.
 
-- [automation/skills/litz-report/SKILL.md](automation/skills/litz-report/SKILL.md)
-- [automation/skills/litz-report/SKILL.zh-CN.md](automation/skills/litz-report/SKILL.zh-CN.md)
+- [automation/skills/litz-report/SKILL.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/litz-report/SKILL.md)
+- [automation/skills/litz-report/SKILL.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/litz-report/SKILL.zh-CN.md)
 
 ### skill/litz-reproduce — litz-reproduce
 
 en: Reproduce a recorded model in the Litz research checkout using its scientific conventions, shared run interface and traceable evidence.
 
-- [automation/skills/litz-reproduce/SKILL.md](automation/skills/litz-reproduce/SKILL.md)
-- [automation/skills/litz-reproduce/SKILL.zh-CN.md](automation/skills/litz-reproduce/SKILL.zh-CN.md)
+- [automation/skills/litz-reproduce/SKILL.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/litz-reproduce/SKILL.md)
+- [automation/skills/litz-reproduce/SKILL.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/litz-reproduce/SKILL.zh-CN.md)
 
 ### skill/paper-acquire — paper-acquire
 
 en: Obtain and verify a requested academic paper through open sources or an authorized institutional browser session, retaining acquisition provenance.
 
-- [automation/skills/paper-acquire/SKILL.md](automation/skills/paper-acquire/SKILL.md)
-- [automation/skills/paper-acquire/references/workflow.md](automation/skills/paper-acquire/references/workflow.md)
+- [automation/skills/paper-acquire/SKILL.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/paper-acquire/SKILL.md)
+- [automation/skills/paper-acquire/references/workflow.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/paper-acquire/references/workflow.md)
 
 ### skill/research-handoff — research-handoff
 
 en: Turn verified research findings and reusable implementations into an executable modeling or engineering task with explicit acceptance evidence.
 
-- [automation/skills/research-handoff/SKILL.md](automation/skills/research-handoff/SKILL.md)
-- [automation/skills/research-handoff/references/workflow.md](automation/skills/research-handoff/references/workflow.md)
+- [automation/skills/research-handoff/SKILL.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/research-handoff/SKILL.md)
+- [automation/skills/research-handoff/references/workflow.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/research-handoff/references/workflow.md)
 
 ### skill/research-reuse — research-reuse
 
 en: Evaluate and adapt existing scientific software or agent skills, preserving licenses, upstream identity and reproducible tests.
 
-- [automation/skills/research-reuse/SKILL.md](automation/skills/research-reuse/SKILL.md)
-- [automation/skills/research-reuse/references/workflow.md](automation/skills/research-reuse/references/workflow.md)
+- [automation/skills/research-reuse/SKILL.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/research-reuse/SKILL.md)
+- [automation/skills/research-reuse/references/workflow.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/research-reuse/references/workflow.md)
 
 ### skill/research-scout — research-scout
 
 en: Investigate a scientific question across literature, software, forums and reusable agent skills, with source-backed evidence and implementation options.
 
-- [automation/skills/research-scout/SKILL.md](automation/skills/research-scout/SKILL.md)
-- [automation/skills/research-scout/references/workflow.md](automation/skills/research-scout/references/workflow.md)
+- [automation/skills/research-scout/SKILL.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/research-scout/SKILL.md)
+- [automation/skills/research-scout/references/workflow.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/skills/research-scout/references/workflow.md)
 
 ### workflow/compare-solvers — Compare matching field models / 比较一致的场模型
 
@@ -272,8 +276,8 @@ en: Align geometry, copper area, material, frequency, RMS/peak convention, axial
 
 zh-CN: 对齐几何、铜面积、材料、频率、RMS/峰值、轴向长度、端口、回流和边界；独立求解后比较复电流、功率与 Rac，同时报告离散和几何差异。
 
-- [automation/workflows/compare-solvers/README.md](automation/workflows/compare-solvers/README.md)
-- [automation/workflows/compare-solvers/README.zh-CN.md](automation/workflows/compare-solvers/README.zh-CN.md)
+- [automation/workflows/compare-solvers/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/workflows/compare-solvers/README.md)
+- [automation/workflows/compare-solvers/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/workflows/compare-solvers/README.zh-CN.md)
 
 ### workflow/diagnose — Diagnose and recover a failed run / 诊断失败并恢复
 
@@ -281,8 +285,8 @@ en: Preserve the original failure and actual tool response. Separate transport, 
 
 zh-CN: 保留原失败和工具响应，定位协议、API、求解、资源或物理问题；验证最小相关修正，记录依据与差异，使用新身份重跑并核对原验收条件。
 
-- [automation/workflows/diagnose/README.md](automation/workflows/diagnose/README.md)
-- [automation/workflows/diagnose/README.zh-CN.md](automation/workflows/diagnose/README.zh-CN.md)
+- [automation/workflows/diagnose/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/workflows/diagnose/README.md)
+- [automation/workflows/diagnose/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/workflows/diagnose/README.zh-CN.md)
 
 ### workflow/extend-model — Extend a model with verification / 扩展模型并验证
 
@@ -290,8 +294,8 @@ en: State the new capability and unchanged scientific conventions. Read the equa
 
 zh-CN: 说明新增能力与物理条件，阅读方程和实现；保存代码差异，增加独立物理及回归检查，运行原案例与新案例，解释适用范围与不确定性。
 
-- [automation/workflows/extend-model/README.md](automation/workflows/extend-model/README.md)
-- [automation/workflows/extend-model/README.zh-CN.md](automation/workflows/extend-model/README.zh-CN.md)
+- [automation/workflows/extend-model/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/workflows/extend-model/README.md)
+- [automation/workflows/extend-model/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/workflows/extend-model/README.zh-CN.md)
 
 ### workflow/report — Build evidence-backed research output / 构建有证据支持的研究成果
 
@@ -299,8 +303,8 @@ en: Use explicit accepted or diagnostic run identities. Read results and assumpt
 
 zh-CN: 选用明确的验收或诊断运行身份，核对结果、假设、单位和复数；生成可追溯图件，引用统一题录，构建并实际阅读所需文档。
 
-- [automation/workflows/report/README.md](automation/workflows/report/README.md)
-- [automation/workflows/report/README.zh-CN.md](automation/workflows/report/README.zh-CN.md)
+- [automation/workflows/report/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/workflows/report/README.md)
+- [automation/workflows/report/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/workflows/report/README.zh-CN.md)
 
 ### workflow/reproduce — Reproduce a recorded model / 复现已有模型
 
@@ -308,5 +312,5 @@ en: Select a model, explicit case and evidence dataset. Verify source identity a
 
 zh-CN: 选择模型、案例和证据数据集，核对来源与假设；完成环境检查和预检后使用新运行号执行，解释验收并比较一致的观测量。
 
-- [automation/workflows/reproduce/README.md](automation/workflows/reproduce/README.md)
-- [automation/workflows/reproduce/README.zh-CN.md](automation/workflows/reproduce/README.zh-CN.md)
+- [automation/workflows/reproduce/README.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/workflows/reproduce/README.md)
+- [automation/workflows/reproduce/README.zh-CN.md](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/workflows/reproduce/README.zh-CN.md)

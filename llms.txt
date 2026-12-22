@@ -3,19 +3,23 @@
 > Agent-driven reviewable modeling and simulation, with bilingual research manuscripts and seven physical routes.
 > 智能体驱动的可复核建模与仿真，包含双语研究稿件与七条物理路线。
 
-- [English overview](README.md)
-- [中文首页](README.zh-CN.md)
-- [Research conventions](AGENTS.md)
-- [研究约定](AGENTS.zh-CN.md)
-- [Complete publications](publications/ONLINE.md)
-- [完整稿件](publications/ONLINE.zh-CN.md)
-- [Catalog interface](docs/agent-catalog.md)
-- [目录接口](docs/agent-catalog.zh-CN.md)
-- [Machine catalog](docs/agent-catalog.json)
-- [MCP and workflows](automation/README.md)
-- [MCP 与工作流](automation/README.zh-CN.md)
-- [Bibliography](references/library.bib)
-- [Citation guide](docs/citation-guide.md)
+- [English overview](https://github.com/yuxuan6426/litz-wire-research/blob/main/README.md)
+- [中文首页](https://github.com/yuxuan6426/litz-wire-research/blob/main/README.zh-CN.md)
+- [Research conventions](https://github.com/yuxuan6426/litz-wire-research/blob/main/AGENTS.md)
+- [研究约定](https://github.com/yuxuan6426/litz-wire-research/blob/main/AGENTS.zh-CN.md)
+- [Complete publications](https://github.com/yuxuan6426/litz-wire-research/blob/main/publications/ONLINE.md)
+- [完整稿件](https://github.com/yuxuan6426/litz-wire-research/blob/main/publications/ONLINE.zh-CN.md)
+- [Catalog interface](https://github.com/yuxuan6426/litz-wire-research/blob/main/docs/agent-catalog.md)
+- [目录接口](https://github.com/yuxuan6426/litz-wire-research/blob/main/docs/agent-catalog.zh-CN.md)
+- [Machine catalog](https://github.com/yuxuan6426/litz-wire-research/blob/main/docs/agent-catalog.json)
+- [Interactive current audit / 640 股电流复核](https://yuxuan6426.github.io/litz-wire-research/)
+- [Task lookup / 按任务查找](https://github.com/yuxuan6426/litz-wire-research/blob/main/agent.json) · [English](https://github.com/yuxuan6426/litz-wire-research/blob/main/docs/agent.en.md) · [中文](https://github.com/yuxuan6426/litz-wire-research/blob/main/docs/agent.md)
+- Read a task offline with `python tools/reuse.py show currents`.
+- 在仓库根目录运行 `python tools/reuse.py show currents`，按需读取复电流原表和校验命令。
+- [MCP and workflows](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/README.md)
+- [MCP 与工作流](https://github.com/yuxuan6426/litz-wire-research/blob/main/automation/README.zh-CN.md)
+- [Bibliography](https://github.com/yuxuan6426/litz-wire-research/blob/main/references/library.bib)
+- [Citation guide](https://github.com/yuxuan6426/litz-wire-research/blob/main/docs/citation-guide.md)
 
 Search: `python tools/BuildAgentCatalog.py --search common_terminal`.
 查询：`python tools/BuildAgentCatalog.py --search 解析`。

@@ -1,5 +1,48 @@
 # Litz Wire Research：智能体驱动建模与仿真
 
+[English](README.md) · [产品与用法](https://yuxuan6426.github.io/litz-wire-research/) · [检索与复用](docs/agent.md) · [Agent](AGENTS.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-zh-dark.svg">
+  <img src="docs/reuse/cover-zh-light.svg" width="100%" alt="共端复电流 · 逐股回查原表 · 200 kHz  ·  640 × 0.100 mm  ·  20 A RMS">
+</picture>
+
+## 640 股电流如何合成 20 A？
+
+在 200 kHz 的二维共端算例里，逐股相加电流幅值会得到 27.02 A。保留相位再求和，才能恢复端口的 20 A。逐股查看原表，核对电流和功率，再把检查用到自己的数据上。
+
+### 复核第 635 股
+
+在独立的 Python 3.11+ 环境中，从仓库根目录运行。此命令校验原表身份并复算电流，无需启动 Wolfram 或 Ansys。
+
+```sh
+python -m pip install -e .
+python -m litz_research.cli currents --strand 635
+```
+
+自己的 UTF-8 表只需 `strand_id`、`Re_I_RMS_A`、`Im_I_RMS_A` 三列。将 20 替换为以相位零为参考的端口有效值，单位 A。
+
+```sh
+python -m litz_research.cli currents --csv sample.csv --target-a 20
+```
+
+[逐股查看与下载数据](https://yuxuan6426.github.io/litz-wire-research/#viewer) · [研究资源目录](docs/agent-catalog.zh-CN.md)
+
+## 交给 AI 助手
+
+> 使用 https://github.com/yuxuan6426/litz-wire-research 的本地副本。先读 AGENTS.md，保留已有改动。在仓库根目录运行 `python tools/reuse.py show currents`。复核第 635 股。分别给出它的幅值、相位、全表的幅值和与复数和，解释两种求和的差异。附上命令、源文件和行号，标明未核实项。标明原始运行号、来源和物理边界，区分执行状态与物理验收。
+
+本地检索仅需 Python 3.11+，无需联网。
+
+```sh
+python tools/reuse.py list
+python tools/reuse.py show currents
+```
+
+第 635 股约 177.902 mA、35.710°。幅值和约 27.0212 A，复数和约 20 + j0 A。 [查看源文件](https://github.com/yuxuan6426/litz-wire-research/blob/main/python/litz_research/current_audit.py#L48)
+
+[agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [任务与验证](docs/agent.md)
+
 [稿件与下载](publications/ONLINE.zh-CN.md) · [v1.0.0 源码发布](https://github.com/yuxuan6426/litz-wire-research/releases/tag/v1.0.0) · [公开分发记录](docs/open-source-readiness.zh-CN.md) · [收敛证据与下一步](docs/convergence-next-steps.zh-CN.md)
 
 ![Litz](publications/assets/overview/zh-CN/project.png)
@@ -52,10 +95,13 @@
 
 ## 运行第一个结果
 
+在新环境中使用 Python 3.11+。每次运行选用新的运行号。历史 Conda 清单仅用于隔离复现。
+
 ```bash
-python tools/CondaEnvironments.py rebuild project --prefix .conda/project
-.conda/project/python.exe -m litz_research.cli automation doctor
-.conda/project/python.exe -m litz_research.cli run analytic --case tutorial --run-id analytic_example_01
+python -m pip install -e .
+python -m litz_research.cli automation doctor
+python -m litz_research.cli run analytic --case tutorial --run-id analytic_example_01 --dry-run
+python -m litz_research.cli run analytic --case tutorial --run-id analytic_example_01
 ```
 
 读取 outputs/analytic_example_01/results.json。计算采用 SI、exp(+jωt) 和 RMS；Q1 的电流密度为 6.3662 A/mm²，用作校准，Q2 最终设计要求至少 5 mm² 名义铜面积。
@@ -95,4 +141,3 @@ python tools/CondaEnvironments.py rebuild project --prefix .conda/project
 [稿件交付与校验](publications/DELIVERY.zh-CN.md)
 
 使用[科研 skills](automation/skills/README.md)完成文献检索、全文获取、开放能力复用与可执行交接。按 [Conda 锁文件](automation/environments/README.md)重建当前 Windows 环境；重建命令保留已存在的环境。
-
